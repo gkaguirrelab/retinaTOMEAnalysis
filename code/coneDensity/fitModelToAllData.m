@@ -3,17 +3,20 @@
 % composites of the data (confocal, split, and "fovea") and then fits the
 % data with the polar cone density surface model.
 
-% The overal result directory
-sourceDir = '/Users/aguirre/Dropbox (Aguirre-Brainard Lab)/Connectome_AOmontages_images/densityAnalysis/';
+% The overall result directory
+% The overall result directory
+dropboxBaseDir=fullfile(getpref('retinaTOMEAnalysis','dropboxBaseDir'));
+
+sourceDir = fullfile(dropboxBaseDir,'Connectome_AOmontages_images','densityAnalysis');
 
 % Identify the confocal, split, and "fovea" data files
-splitFiles=dir([sourceDir '*_split.mat']);
+splitFiles=dir(fullfile(sourceDir,'*_split.mat'));
 splitNames = strrep(extractfield(splitFiles,'name'),'_split.mat','');
 
-confocalFiles=dir([sourceDir '*_confocal.mat']);
+confocalFiles=dir(fullfile(sourceDir,'*_confocal.mat'));
 confocalNames = strrep(extractfield(confocalFiles,'name'),'_confocal.mat','');
 
-foveaFiles=dir([sourceDir '*_fovea.mat']);
+foveaFiles=dir(fullfile(sourceDir,'*_fovea.mat'));
 foveaNames = strrep(extractfield(confocalFiles,'name'),'_fovea.mat','');
 
 % Define some constants

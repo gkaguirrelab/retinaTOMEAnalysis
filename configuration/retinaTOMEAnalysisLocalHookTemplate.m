@@ -25,24 +25,22 @@ end
 %% Specify project location
 projectBaseDir = tbLocateProject(projectName);
 
-% Obtain the Dropbox path
-[~,hostname] = system('hostname');
-hostname = strtrim(lower(hostname));
-
-% handle hosts with custom dropbox locations
-switch hostname
-    case 'seele.psych.upenn.edu'
-        dropboxBaseDir = '/Volumes/seeleExternalDrive/Dropbox (Aguirre-Brainard Lab)';
-    case 'magi-1-melchior.psych.upenn.edu'
-        dropboxBaseDir = '/Volumes/melchiorBayTwo/Dropbox (Aguirre-Brainard Lab)';
-    case 'magi-2-balthasar.psych.upenn.edu'
-        dropboxBaseDir = '/Volumes/balthasarExternalDrive/Dropbox (Aguirre-Brainard Lab)';
-    otherwise
-        [~, userName] = system('whoami');
-        userName = strtrim(userName);
-        dropboxBaseDir = ...
-            fullfile('/Users', userName, ...
-            'Dropbox (Aguirre-Brainard Lab)');
+% Get the DropBox path
+dropboxBaseDir = '';
+if ismac
+    dbJsonConfigFile = '~/.dropbox/info.json';
+    fid = fopen(dbJsonConfigFile);
+    if fid == -1
+        warning('DropBox does not appear to be installed on this computer')
+    else
+        raw = fread(fid,inf);
+        str = char(raw');
+        fclose(fid);
+        val = jsondecode(str);
+        dropboxBaseDir = val.business.path;
+    end
+else
+    error('Need to set up DropBox path finding for non-Mac machine')
 end
 
 %% Set preferences for project output
