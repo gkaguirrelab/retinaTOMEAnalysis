@@ -17,6 +17,8 @@ C = C - newDim/2;
 r = sqrt(R.^2+C.^2) ./ pixelsperdegree;
 r(r<1.25)=nan;
 
+clear R C
+
 % The overall result directory
 dropboxBaseDir=fullfile(getpref('retinaTOMEAnalysis','dropboxBaseDir'));
 
@@ -242,7 +244,10 @@ for dd = 1:2
         saveas(figHandle,fileName)
 
         % Clear the data file and the fovea_coords
-        clear density_map foveamask data fovea_coords
+        clear density_map foveamask data fovea_coords imDensity polarDensity
+
+        % Close the figure
+        close(figHandle)
 
     end
 
